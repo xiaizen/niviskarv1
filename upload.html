@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload PDF - Niviskar</title>
+    <link rel="stylesheet" href="styles.css?v=7">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Top Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-brain"></i>
+                    <span>Niviskar</span>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">← Back to Home</a>
+            </div>
+        </nav>
+
+        <!-- Upload Page Header -->
+        <section class="upload-page-header">
+            <div class="upload-page-content">
+                <h1 class="upload-page-title">
+                    <span class="upload-title-main">Upload Your PDF</span>
+                    <span class="upload-title-accent">Get Instant Summary</span>
+                </h1>
+                <p class="upload-page-subtitle">
+                    Drop your PDF below and watch our AI transform it into a concise, actionable summary in seconds.
+                </p>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <div class="upload-header">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h2>Choose Your PDF Document</h2>
+                    <p>Upload any PDF file and get an intelligent summary instantly</p>
+                </div>
+                
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon-container">
+                            <div class="upload-pulse"></div>
+                            <i class="fas fa-file-pdf upload-icon"></i>
+                        </div>
+                        <h3>Drag & Drop Your PDF Here</h3>
+                        <p>or click to browse files</p>
+                        <input type="file" id="pdfFileInput" accept=".pdf" style="display: none;">
+                    </div>
+                    <div class="upload-specs">
+                        <div class="spec-item">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>PDF Only</span>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fas fa-weight-hanging"></i>
+                            <span>Max 50MB</span>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>100% Secure</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <div class="file-preview">
+                        <div class="file-icon-wrapper">
+                            <i class="fas fa-file-pdf"></i>
+                            <div class="processing-indicator" id="processingIndicator">
+                                <div class="spinner"></div>
+                            </div>
+                        </div>
+                        <div class="file-details">
+                            <span class="file-name" id="fileName"></span>
+                            <span class="file-size" id="fileSize"></span>
+                            <div class="file-status" id="fileStatus">Ready to process</div>
+                        </div>
+                    </div>
+                    <button class="remove-file-btn" id="removeFileBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Summary Level Selection -->
+            <section class="summary-level">
+                <h3><i class="fas fa-magic"></i> Choose Your Summary Style</h3>
+                <label for="summaryLevel">Select the level of detail you need:</label>
+                <select id="summaryLevel">
+                    <option value="brief">⚡ Quick Overview - Key points only</option>
+                    <option value="detailed" selected>🎯 Balanced Summary - Main insights</option>
+                    <option value="comprehensive">📊 Deep Analysis - Complete breakdown</option>
+                </select>
+            </section>
+
+            <!-- PDF Preview Section -->
+            <section class="preview-section" id="previewSection" style="display: none;">
+                <div class="preview-header">
+                    <i class="fas fa-eye"></i>
+                    <h3>Your PDF Preview</h3>
+                    <small>First Page We'll show you exactly what we analyzed</small>
+                </div>
+                <div class="preview-content" id="previewContent">
+                    <canvas id="pdfCanvas" style="max-width: 100%; height: auto;"></canvas>
+                    <div id="pdfTextPreview" style="display: none;">
+                        <!-- PDF preview text will be displayed here -->
+                    </div>
+                </div>
+                <div class="preview-actions">
+                    <button id="generateSummary" class="generate-btn">
+                        <i class="fas fa-sparkles"></i>
+                        Generate Smart Summary
+                    </button>
+                </div>
+            </section>
+
+            <!-- Summary Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <i class="fas fa-sparkles"></i>
+                    <h3>Your Smart Summary</h3>
+                </div>
+                <div class="summary-content" id="summaryContent">
+                    ✨ Your AI-powered summary will appear here in seconds...
+                    
+                    We're analyzing your document to extract the most important insights, 
+                    key findings, and actionable information you need.
+                </div>
+                <div class="action-buttons">
+                    <button id="downloadSummary" class="action-btn">
+                        <i class="fas fa-download"></i>
+                        Download Summary
+                    </button>
+                    <button id="copySummary" class="action-btn">
+                        <i class="fas fa-copy"></i>
+                        Copy to Clipboard
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Niviskar</span>
+                    </div>
+                    <p>Transform your PDFs into actionable insights with AI-powered summarization.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Product</h4>
+                        <ul>
+                            <li><a href="#">Features</a></li>
+                            <li><a href="#">Pricing</a></li>
+                            <li><a href="#">API</a></li>
+                            <li><a href="#">Enterprise</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">Status</a></li>
+                            <li><a href="#">Community</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Privacy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Niviskar. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="script.js?v=3"></script>
+</body>
+</html>
